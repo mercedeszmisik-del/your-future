@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Future Quiz</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom right, #a1c4fd, #c2e9fb);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .quiz-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 450px;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #2c3e50;
+      font-size: 1.6em;
+    }
+    .question {
+      margin: 20px 0;
+      font-weight: 500;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+      width: 100%;
+      font-size: 1em;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .result {
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Your Future Quiz 🔮</h1>
+    <div id="quiz"></div>
+    <button id="next-btn">Next</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Where will you live?",
+        options: ["On a farm", "In a small town", "In a big city", "In another country"]
+      },
+      {
+        question: "Where will you work?",
+        options: ["In a shop", "In an office", "In a hospital", "From home"]
+      },
+      {
+        question: "What will your ideal partner be like?",
+        options: ["Rich", "Intelligent", "Good friend", "Good-looking"]
+      },
+      {
+        question: "Do you think you will ever do one of these things?",
+        options: ["Write a book", "Appear on TV", "Play in a sports team", "Start a company"]
+      },
+      {
+        question: "Will we have these things in the future?",
+        options: ["Flying cars", "Robot teachers", "Holidays on Mars", "Talking animals"]
+      }
+    ];
+
+    let currentQuestion = 0;
+    let answers = [];
+
+    const quizContainer = document.getElementById("quiz");
+    const nextButton = document.getElementById("next-btn");
+    const resultDiv = document.getElementById("result");
+
+    function showQuestion() {
+      const q = quizData[currentQuestion];
+      quizContainer.innerHTML = `
+        <div class="question">${q.question}</div>
+        <div class="options">
+          ${q.options.map((opt, i) => `
+            <button class="option-btn" onclick="selectOption('${opt}')">${opt}</button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    window.selectOption = (answer) => {
+      answers.push(answer);
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    };
+
+    function showResult() {
+      quizContainer.style.display = "none";
+      nextButton.style.display = "none";
+      const randomMessage = [
+        "You will live a happy and exciting life!",
+        "You will travel the world and find true love!",
+        "You will be successful and inspire others!",
+        "You will invent something amazing!",
+        "You will live in peace and harmony with nature!"
+      ];
+      const message = randomMessage[Math.floor(Math.random() * randomMessage.length)];
+      resultDiv.textContent = `🔮 ${message}`;
+    }
+
+    nextButton.style.display = "none";
+    showQuestion();
+  </script>
+</body>
+</html>
